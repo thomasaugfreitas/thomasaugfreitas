@@ -14,6 +14,8 @@ Working in QA Automation: I derive tests from business rules and risk (ISTQB CTF
 - GitHub Actions on every pull request plus a nightly run; protected `main`, flaky tests fail the run, HTML report published to GitHub Pages
 - Two defects found by the suite (DEF-01, DEF-02), reported and fixed through pull requests
 
+[**playwright-azure-pipelines-quality-gate**](https://github.com/thomasaugfreitas/playwright-azure-pipelines-quality-gate): Playwright as a required build validation on Azure Pipelines, with JUnit results in the Tests tab, the HTML report as an artifact and a red run diagnosed before the test was changed.
+
 ## Toolbox
 
 | Area | Tools |
