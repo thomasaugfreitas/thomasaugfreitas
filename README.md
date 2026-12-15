@@ -1,34 +1,31 @@
-# Thomas Freitas · QA Automation Engineer
+# Thomas Freitas
 
-I build automated tests for web applications, APIs and data pipelines. I start with business risks, then decide which checks belong in the browser, at the API layer or in the database.
+Working in QA Automation: I derive tests from business rules and risk (ISTQB CTFL techniques), automate them with Playwright and TypeScript, and keep them running in CI as a quality gate: a pull request only merges when the suite is green.
 
-## [Cortevia · Booking and subscription testing](https://github.com/thomasaugfreitas/cortevia-e2e-playwright)
+## Featured work
 
-What happens if a customer pays for a plan but still can't book an appointment? In this public demo, I test how payment status, plan rules and appointment availability interact.
+**[cortevia-e2e-playwright](https://github.com/thomasaugfreitas/cortevia-e2e-playwright)**: regression suite for a B2B subscription and booking SaaS for barbershops. [Latest test report](https://thomasaugfreitas.github.io/cortevia-e2e-playwright/)
 
-[View the Playwright report](https://thomasaugfreitas.github.io/cortevia-e2e-playwright/) · [See CI runs](https://github.com/thomasaugfreitas/cortevia-e2e-playwright/actions/workflows/playwright.yml)
+- 27 Playwright tests: 16 UI (booking, billing, plan coverage, mobile touch flows) and 11 API (status codes, contracts, boundaries, negative cases)
+- Page Object Model with custom fixtures; assertions stay in the specs
+- 24 database-level data checks on in-memory SQLite, validated with mutation testing
+- Resilience tests with fault injection: corrupted storage, slow network, full storage
+- k6 load test as a CI gate (p95 and error-rate thresholds)
+- GitHub Actions on every pull request plus a nightly run; protected `main`, flaky tests fail the run, HTML report published to GitHub Pages
+- Two defects found by the suite (DEF-01, DEF-02), reported and fixed through pull requests
 
-| Coverage | What I test |
+## Toolbox
+
+| Area | Tools |
 | --- | --- |
-| **27 Playwright tests** | 13 browser scenarios covering billing, bookings and mobile touch interactions, 11 API tests and 3 resilience tests for slow networks, corrupted data and full storage |
-| **24 SQLite checks** | Subscription eligibility, billing dates and isolation between shops. I used mutation testing to verify that the checks catch changes to the SQL filters. |
-| **k6 load test** | Plan lookup and booking creation with up to 10 virtual users. The build fails if error rate, response time or correctness thresholds are breached. |
-
-I use TypeScript, Page Objects and Playwright fixtures to share setup and browser actions. GitHub Actions runs the suite on pull requests and publishes the HTML report from the main branch.
-
-### Two defects the tests caught
-
-- [Subscription coverage](https://github.com/thomasaugfreitas/cortevia-e2e-playwright/blob/main/docs/defects/DEF-01.md) — A sandbox order could hide a valid production payment and prevent a paying customer from booking. [See the regression test and fix](https://github.com/thomasaugfreitas/cortevia-e2e-playwright/pull/2).
-- [Booking confirmation](https://github.com/thomasaugfreitas/cortevia-e2e-playwright/blob/main/docs/defects/DEF-02.md) — A booking could fail silently when the browser ran out of storage.
-
-## Tools and methods
-
-| Area | Tools and techniques |
-| --- | --- |
-| Web and API automation | Playwright, TypeScript, Page Object Model, fixtures, Postman |
+| Web E2E | Playwright (TypeScript), Page Object Model |
+| API | Playwright API testing, Postman |
+| Performance | k6, JMeter, Lighthouse |
 | Mobile | Appium |
-| Data and performance | SQL, SQLite, k6 |
-| CI/CD | GitHub Actions, Azure Pipelines, pull request build validation |
-| Test design | Equivalence partitioning, boundary value analysis, decision tables, state transitions (ISTQB CTFL techniques) |
+| Data | SQL, SQLite |
+| CI/CD | GitHub Actions, Azure Pipelines (build validation on pull requests) |
+| Test design | Equivalence partitioning, boundary values, decision tables, state transition |
 
-[Connect with me on LinkedIn](https://www.linkedin.com/in/thomas-freitas-21200234b)
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/thomas-freitas-21200234b)
